@@ -26,7 +26,7 @@ It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information fr
 * Python – Backend programming
 * FastAPI – Backend framework
 * Ollama – Local AI model integration
-* Qwen – Language model
+* Qwen –  Large Language model
 * Nomic Embed Text – Embedding model
 * ChromaDB – Vector database
 * PyPDF – PDF text extraction
@@ -81,6 +81,7 @@ pip install -r requirements.txt
 ollama pull qwen3.5:2b
 
 
+
 ollama pull nomic-embed-text:latest
 
 ##### **6. Configure environment variables**
@@ -90,7 +91,9 @@ Create a .env file:
 OLLAMA\_BASE\_URL=http://localhost:11434
 
 
+
 LLM\_MODEL=qwen3.5:2b
+
 
 
 EMBEDDING\_MODEL=nomic-embed-text:latest
