@@ -60,7 +60,7 @@ ChatWithPDF/
 
 ##### **1. Clone the repository**
 
-git clone https://github.com/YOUR\_USERNAME/ChatWithPDF.git
+git clone https://github.com/NehaKhatri-11/ChatWithPDF.git
 
 cd ChatWithPDF
 
@@ -79,6 +79,8 @@ pip install -r requirements.txt
 ##### **5. Install Ollama models**
 
 ollama pull qwen3.5:2b
+
+
 ollama pull nomic-embed-text:latest
 
 ##### **6. Configure environment variables**
@@ -86,8 +88,14 @@ ollama pull nomic-embed-text:latest
 Create a .env file:
 
 OLLAMA\_BASE\_URL=http://localhost:11434
+
+
 LLM\_MODEL=qwen3.5:2b
+
+
 EMBEDDING\_MODEL=nomic-embed-text:latest
+
+
 
 ##### **7. Run the application**
 
