@@ -60,29 +60,37 @@ ChatWithPDF/
 
 ##### **1. Clone the repository**
 
+```
 git clone https://github.com/NehaKhatri-11/ChatWithPDF.git
 
 cd ChatWithPDF
+```
 
 ##### **2. Create a virtual environment**
 
+```
 python -m venv venv
+```
 
 ##### **3. Activate the environment**
 
+```
 .\\venv\\Scripts\\Activate.ps1
+```
 
 ##### **4. Install dependencies**
 
+```
 pip install -r requirements.txt
+```
 
 ##### **5. Install Ollama models**
 
+```
 ollama pull qwen3.5:2b
 
-
-
 ollama pull nomic-embed-text:latest
+```
 
 ##### **6. Configure environment variables**
 
@@ -91,9 +99,7 @@ Create a .env file:
 OLLAMA\_BASE\_URL=http://localhost:11434
 
 
-
 LLM\_MODEL=qwen3.5:2b
-
 
 
 EMBEDDING\_MODEL=nomic-embed-text:latest
@@ -102,7 +108,9 @@ EMBEDDING\_MODEL=nomic-embed-text:latest
 
 ##### **7. Run the application**
 
+```
 uvicorn main:app --reload
+```
 
 **Open: *http://127.0.0.1:8000/***
 
