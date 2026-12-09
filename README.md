@@ -96,14 +96,13 @@ ollama pull nomic-embed-text:latest
 
 Create a .env file:
 
+```
 OLLAMA\_BASE\_URL=http://localhost:11434
-
 
 LLM\_MODEL=qwen3.5:2b
 
-
 EMBEDDING\_MODEL=nomic-embed-text:latest
-
+```
 
 
 ##### **7. Run the application**
