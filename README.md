@@ -36,6 +36,7 @@ It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information fr
 
 #### **Project Structure**
 
+```
 ChatWithPDF/
 
 ├── main.py
@@ -53,7 +54,7 @@ ChatWithPDF/
 ├── .gitignore
 
 └── README.md
-
+```
 
 
 #### **Installation**
