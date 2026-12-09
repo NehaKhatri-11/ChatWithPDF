@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChatWithPDF - AI PDF Assistant</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-slate-100 text-slate-800">
+
+    <div class="min-h-screen">
+
+        <!-- ================================= -->
+        <!-- Header -->
+        <!-- ================================= -->
+
+        <header class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold">
+                ChatWithPDF
+            </h1>
+
+            <p class="text-sm text-slate-300">
+                Your Personal AI PDF Assistant
+            </p>
+
+        </header>
+
+
+        <!-- ================================= -->
+        <!-- Upload Screen -->
+        <!-- ================================= -->
+
+        <section
+            id="uploadScreen"
+            class="min-h-[calc(100vh-72px)] flex justify-center items-center p-6">
+
+            <div class="bg-white w-full max-w-lg p-10 rounded-2xl shadow-lg text-center">
+
+                <div class="text-5xl mb-5">
+                    📚
+                </div>
+
+                <h2 class="text-2xl font-bold mb-3">
+                    Upload Your PDFs
+                </h2>
+
+                <p class="text-slate-500 mb-8">
+                    Upload multiple PDF documents and start chatting with your AI assistant.
+                </p>
+
+
+                <!-- PDF File Input -->
+
+                <input
+                    type="file"
+                    id="pdfFile"
+                    accept=".pdf,application/pdf"
+                    multiple
+                    hidden
+                >
+
+
+                <!-- Add PDFs Area -->
+
+                <label
+                    for="pdfFile"
+                    class="block border-2 border-dashed border-blue-400 bg-blue-50 rounded-xl p-8 cursor-pointer hover:bg-blue-100 transition">
+
+                    <div class="text-4xl mb-3">
+                        +
+                    </div>
+
+                    <span class="text-blue-600 font-semibold text-lg">
+                        Choose PDFs 
+                    </span>
+
+                    <!-- <p class="text-sm text-slate-500 mt-2">
+                        Select one or multiple PDF files
+                    </p> -->
+
+                    <!-- Selected Files -->
+
+                    <div
+                        id="selectedFile"
+                        class="text-sm text-slate-600 mt-5 break-words whitespace-pre-line text-left">
+
+                        No files selected
+
+                    </div>
+
+                </label>
+
+
+                <!-- Upload Button -->
+
+                <button
+                    id="uploadBtn"
+                    class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50">
+
+                    Upload and Chat
+
+                </button>
+
+
+                <!-- Upload Status -->
+
+                <p
+                    id="uploadStatus"
+                    class="mt-4 text-sm">
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- Chat Workspace -->
+        <!-- ================================= -->
+
+        <section
+            id="chatScreen"
+            class="hidden h-[calc(100vh-72px)] p-5 gap-5 md:flex-row flex-col">
+
+
+            <!-- ================================= -->
+            <!-- Left Panel: PDF Documents -->
+            <!-- ================================= -->
+
+            <div class="w-full md:w-1/2 bg-white rounded-xl shadow-md overflow-hidden flex flex-col min-h-0">
+
+                <!-- PDF Header -->
+
+                <div class="p-5 border-b flex justify-between items-center">
+
+                    <h2 class="font-bold text-lg">
+                        My Documents
+                    </h2>
+
+                    <span class="text-sm text-green-600">
+                        ● Uploaded
+                    </span>
+
+                </div>
+
+
+                <!-- PDF Document List -->
+
+                <div class="p-4 bg-slate-50 border-b">
+
+                    <h3 class="text-sm font-semibold mb-3">
+                        Uploaded PDFs
+                    </h3>
+
+                    <div
+                        id="pdfList"
+                        class="space-y-2">
+
+                        <!-- PDF filenames appear here -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- PDF Viewer Header -->
+
+                <div class="px-4 py-3 border-b flex justify-between items-center">
+
+                    <h3 class="text-sm font-semibold">
+                        PDF Preview
+                    </h3>
+
+                    <!-- IMPORTANT: pdfName added -->
+
+                    <p
+                        id="pdfName"
+                        class="text-xs text-slate-500 truncate max-w-[60%]">
+
+                        No PDF selected
+
+                    </p>
+
+                </div>
+
+
+                <!-- PDF Viewer -->
+
+                <iframe
+                    id="pdfViewer"
+                    title="PDF Preview"
+                    class="w-full flex-1 min-h-0 bg-slate-200">
+
+                </iframe>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- Right Panel: AI Chat -->
+            <!-- ================================= -->
+
+            <div class="w-full md:w-1/2 bg-white rounded-xl shadow-md overflow-hidden flex flex-col min-h-0">
+
+
+                <!-- Chat Header -->
+
+                <div class="p-5 border-b flex justify-between items-center">
+
+                    <h2 class="font-bold text-lg">
+                        AI Assistant
+                    </h2>
+
+                    <span class="text-sm text-green-600 font-medium">
+                        ● Ready
+                    </span>
+
+                </div>
+
+
+                <!-- Chat Messages -->
+
+                <div
+                    id="chatMessages"
+                    class="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
+
+
+                    <!-- Welcome Message -->
+
+                    <div class="bg-slate-100 text-slate-800 p-4 rounded-xl max-w-[85%] text-sm">
+
+                        Hello! Your PDFs are ready.
+
+                        You can ask me questions about any of your uploaded documents.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Chat Input -->
+
+                <div class="p-4 border-t flex gap-3">
+
+                    <input
+                        type="text"
+                        id="questionInput"
+                        placeholder="Ask a question about your PDFs..."
+                        class="flex-1 min-w-0 border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500"
+                    >
+
+
+                    <button
+                        id="sendBtn"
+                        class="bg-blue-600 text-white px-5 rounded-lg hover:bg-blue-700 transition disabled:opacity-50">
+
+                        Send
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- JavaScript -->
+    <!-- ================================= -->
+
+    <script src="{{ url_for('static', path='/js/script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Uploaded documents
+uploads/
+*.pdf
+
+# ChromaDB
+chroma_db/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
