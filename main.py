@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi import Request
 
-from routers import upload, chat
+from routers import upload, chat, tts
 
 
 # Project directory
@@ -24,6 +24,9 @@ app.include_router(upload.router)
 
 # Register chat router
 app.include_router(chat.router)
+
+# Register tts router
+app.include_router(tts.router)
 
 # Frontend directories
 STATIC_DIR = BASE_DIR / "static"
