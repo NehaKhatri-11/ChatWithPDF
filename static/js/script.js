@@ -363,6 +363,165 @@ function addMessage(message, sender) {
 
 
 // ==========================================
+// Text-to-Speech (TTS)
+// ==========================================
+
+let currentAudio = null;
+let currentAudioButton = null;
+let currentAudioUrl = null;
+
+
+// Speaker SVG icon
+const speakerIcon = `
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="19" height="19"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+</svg>`;
+
+// Pause SVG icon
+const pauseIcon = `
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="19" height="19"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round">
+    <rect x="6" y="4" width="4" height="16" rx="1"/>
+    <rect x="14" y="4" width="4" height="16" rx="1"/>
+</svg>`;
+
+
+function resetAudioButton(button) {
+    if (!button) return;
+
+    button.innerHTML = speakerIcon;
+    button.title = "Listen to response";
+}
+
+
+function addSpeechButton(messageDiv, messageText) {
+
+    const speakerBtn = document.createElement("button");
+
+    speakerBtn.type = "button";
+    speakerBtn.innerHTML = speakerIcon;
+    speakerBtn.title = "Listen to response";
+
+    // Minimal speaker icon styling
+    speakerBtn.className =
+        "mt-1 ml-2 p-1 text-slate-500 hover:text-blue-600 transition cursor-pointer";
+
+    speakerBtn.addEventListener("click", async () => {
+
+        // Pause or resume current audio
+        if (currentAudio && currentAudioButton === speakerBtn) {
+
+            if (currentAudio.paused) {
+                await currentAudio.play();
+                speakerBtn.innerHTML = pauseIcon;
+                speakerBtn.title = "Pause audio";
+            } else {
+                currentAudio.pause();
+                speakerBtn.innerHTML = speakerIcon;
+                speakerBtn.title = "Resume audio";
+            }
+
+            return;
+        }
+
+        // Stop previous audio
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        resetAudioButton(currentAudioButton);
+
+        if (currentAudioUrl) {
+            URL.revokeObjectURL(currentAudioUrl);
+            currentAudioUrl = null;
+        }
+
+        speakerBtn.disabled = true;
+        speakerBtn.style.opacity = "0.5";
+
+        try {
+
+            const response = await fetch("/tts/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    text: messageText
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Speech generation failed.");
+            }
+
+            const audioBlob = await response.blob();
+
+            currentAudioUrl = URL.createObjectURL(audioBlob);
+            currentAudio = new Audio(currentAudioUrl);
+            currentAudioButton = speakerBtn;
+
+            currentAudio.onended = () => {
+
+                resetAudioButton(speakerBtn);
+
+                URL.revokeObjectURL(currentAudioUrl);
+
+                currentAudio = null;
+                currentAudioButton = null;
+                currentAudioUrl = null;
+
+            };
+
+            await currentAudio.play();
+
+            speakerBtn.innerHTML = pauseIcon;
+            speakerBtn.title = "Pause audio";
+
+        } catch (error) {
+
+            console.error("TTS Error:", error);
+
+            resetAudioButton(speakerBtn);
+
+            if (currentAudioUrl) {
+                URL.revokeObjectURL(currentAudioUrl);
+                currentAudioUrl = null;
+            }
+
+            currentAudio = null;
+            currentAudioButton = null;
+
+        } finally {
+
+            speakerBtn.disabled = false;
+            speakerBtn.style.opacity = "1";
+
+        }
+
+    });
+
+    // Place speaker icon BELOW the response bubble
+    messageDiv.insertAdjacentElement("afterend", speakerBtn);
+
+}
+
+// ==========================================
 // 7. Create Animated Thinking Indicator
 // ==========================================
 
@@ -560,6 +719,11 @@ async function sendQuestion() {
             answer || "No response received.";
 
 
+        // Add Text-to-Speech button after AI response
+        if (answer.trim()) {
+        addSpeechButton(botMessage, answer.trim());
+    }
+
     } catch (error) {
 
         botMessage.textContent =
@@ -719,8 +883,7 @@ if (SpeechRecognition) {
             speechBaseText =
                 questionInput.value.trim() + " ";
 
-            speechStatus.textContent =
-                "Speech converted successfully.";
+
         }
     };
 
@@ -745,9 +908,8 @@ if (SpeechRecognition) {
             "hover:text-blue-600"
         );
 
-        if (speechStatus.textContent === "Listening... Speak now.") {
-            speechStatus.textContent = "No speech detected.";
-        }
+        // Hide status message when recording stops
+        speechStatus.textContent="";
     };
 
     // Handle errors
